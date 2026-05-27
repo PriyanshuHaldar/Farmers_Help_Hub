@@ -1,0 +1,11 @@
+FROM jenkins/jenkins:lts
+
+USER root
+
+# Download and extract the official static Docker CLI binary directly
+# This is lightweight, OS-version independent, and builds instantly
+RUN curl -fsSL https://download.docker.com/linux/static/stable/x86_64/docker-26.1.4.tgz | tar -xzO docker/docker > /usr/local/bin/docker && \
+    chmod +x /usr/local/bin/docker
+
+# Switch back to the standard jenkins user
+USER jenkins
